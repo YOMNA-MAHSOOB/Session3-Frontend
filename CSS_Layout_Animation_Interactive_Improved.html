@@ -219,66 +219,40 @@ showAnimationBtn.onclick=()=>{
  f.srcdoc=`<style>body{margin:8px;font-family:sans-serif}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.c{background:#f97316;color:#fff;padding:18px;border-radius:8px;text-align:center}@media (max-width:500px){.cards{grid-template-columns:1fr}.c{background:#fb923c}}</style><div class="cards"><div class="c">Card</div><div class="c">Card</div><div class="c">Card</div></div>`;
  const u=()=>{f.style.width=r.value+'px';l.textContent=r.value};r.oninput=u;u();})();
 
-/* Practical solutions */
-const P=document.createElement('section');
-P.innerHTML=`<h2><span class="num">9</span>Practical Activity Solutions</h2><p>Two complete examples that combine the rules above.</p>
-<p class="label">Solution 1: Profile card (Flexbox)</p><pre class="code-hint" id="p1c"></pre><div class="demo-box d-p1"></div>
-<p class="label" style="margin-top:20px">Solution 2: Responsive layout (Grid + Media Query)</p><pre class="code-hint" id="p2c"></pre><div class="demo-box d-p2"></div>`;
-const c1=`.card{display:flex;align-items:center;gap:16px;\n  padding:16px;border-radius:12px;background:#fff7ed;color:#1e2233;max-width:380px}\n.avatar{width:64px;height:64px;border-radius:50%;\n  background:#f97316;color:#fff;display:flex;\n  justify-content:center;align-items:center;font-weight:800}\n.info{flex:1}\n.btn{padding:8px 14px;border-radius:8px;background:#fb923c;color:#fff}`;
-const c2=`.layout{display:grid;gap:10px;\n  grid-template-columns:160px 1fr;\n  grid-template-areas:"head head" "side main" "foot foot"}\n.head{grid-area:head}.side{grid-area:side}\n.main{grid-area:main}.foot{grid-area:foot}\n@media (max-width:600px){\n  .layout{grid-template-columns:1fr;\n    grid-template-areas:"head" "main" "side" "foot"}\n}`;
-P.querySelector('#p1c').textContent=prettyCSS(c1);P.querySelector('#p2c').textContent=prettyCSS(c2);addCodeTools(P.querySelector('#p1c'));addCodeTools(P.querySelector('#p2c'));
-P.querySelector('.d-p1').innerHTML=`<style>${c1}</style><div class="card"><div class="avatar">AM</div><div class="info"><b>Amina M.</b><br>Front-end student</div><span class="btn">Follow</span></div>`;
-P.querySelector('.d-p2').innerHTML=`<iframe id="p2f" title="Responsive layout" style="width:100%;height:230px;border:0;background:#fff"></iframe><p style="font-size:13px;margin:8px 0 0">Resize your browser window below 600px to see the layout stack.</p>`;
-app.appendChild(P);
-P.querySelector('#p2f').srcdoc=`<style>body{margin:8px;font-family:sans-serif;color:#fff}.layout{display:grid;gap:10px;grid-template-columns:160px 1fr;grid-template-areas:"head head" "side main" "foot foot"}.layout div{padding:16px;border-radius:8px}.head{grid-area:head;background:#f97316}.side{grid-area:side;background:#fb923c}.main{grid-area:main;background:#fed7aa;color:#1e2233}.foot{grid-area:foot;background:#c2410c}@media (max-width:600px){.layout{grid-template-columns:1fr;grid-template-areas:"head" "main" "side" "foot"}}</style><div class="layout"><div class="head">Header</div><div class="side">Sidebar</div><div class="main">Main</div><div class="foot">Footer</div></div>`;
-
 /* Playground */
 const T=[
-{n:'1. Center a card',d:'Use <b>Flexbox</b> to center the card inside the stage, both horizontally and vertically.',
+{n:'1. Center a card',d:'Make the orange card appear in the middle of the box. Hint: use <b>display: flex</b> and two alignment properties.',
  h:`<div class="stage"><div class="card">Centered!</div></div>`,
- c:`.stage{height:200px;background:#ffedd5}\n.card{padding:20px;background:#f97316;color:#fff;border-radius:8px}`,
- sh:`<div class="stage"><div class="card">Centered!</div></div>`,
- sc:`.stage{height:200px;background:#ffedd5;\n  display:flex;justify-content:center;align-items:center}\n.card{padding:20px;background:#f97316;color:#fff;border-radius:8px}`,
- pr:[['display:flex','.stage{display:flex}'],['justify-content','.stage{justify-content:center}'],['align-items','.stage{align-items:center}'],['gap','.stage{gap:12px}']]},
-{n:'2. Navbar and cards',d:'Make the navbar a flex row with the logo on the left and links on the right (<b>space-between</b>). Then place the three cards in one row that wraps, with a gap.',
+ c:`.stage{height:200px;background:#ffedd5}\n.card{padding:20px;background:#f97316;color:#fff;border-radius:8px}`,hint:'Try display: flex on .stage. Then use justify-content and align-items.'},
+{n:'2. Navbar and cards',d:'Put the logo on the left and the three links on the right. Hint: start by making the <b>nav</b> a flex container.',
  h:`<nav><b>Logo</b><ul><li>Home</li><li>About</li><li>Contact</li></ul></nav>\n<div class="cards"><div class="c">One</div><div class="c">Two</div><div class="c">Three</div></div>`,
- c:`nav{background:#1e2233;color:#fff;padding:12px 16px}\nul{list-style:none;margin:0;padding:0}\n.c{background:#fb923c;color:#fff;padding:18px;min-width:120px}`,
- sh:`<nav><b>Logo</b><ul><li>Home</li><li>About</li><li>Contact</li></ul></nav>\n<div class="cards"><div class="c">One</div><div class="c">Two</div><div class="c">Three</div></div>`,
- sc:`nav{background:#1e2233;color:#fff;padding:12px 16px;\n  display:flex;justify-content:space-between;align-items:center}\nul{list-style:none;margin:0;padding:0;display:flex;gap:16px}\n.cards{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}\n.c{background:#fb923c;color:#fff;padding:18px;min-width:120px;flex:1}`,
- pr:[['nav flex','nav{display:flex;justify-content:space-between;align-items:center}'],['ul flex','ul{display:flex;gap:16px}'],['cards row','.cards{display:flex;flex-wrap:wrap;gap:12px}'],['flex:1','.c{flex:1}']]},
-{n:'3. Responsive gallery',d:'Build a <b>Grid</b> gallery with 3 columns. At <b>700px</b> or less use 2 columns, and at <b>450px</b> or less use 1. Use the preview width buttons to test.',
+ c:`nav{background:#1e2233;color:#fff;padding:12px 16px}\nul{list-style:none;margin:0;padding:0}\n.c{background:#fb923c;color:#fff;padding:18px}`,hint:'First arrange the nav with display: flex. Use space-between to separate the logo and links.'},
+{n:'3. Responsive gallery',d:'Arrange the six boxes in <b>3 equal columns</b>. Hint: use <b>display: grid</b> and <b>grid-template-columns</b>. (No media queries needed.)',
  h:`<div class="gallery"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>`,
- c:`.gallery div{background:#f97316;color:#fff;padding:28px;text-align:center;border-radius:8px}`,
- sh:`<div class="gallery"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>`,
- sc:`.gallery{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}\n.gallery div{background:#f97316;color:#fff;padding:28px;text-align:center;border-radius:8px}\n@media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}\n@media (max-width:450px){.gallery{grid-template-columns:1fr}}`,
- pr:[['display:grid','.gallery{display:grid;gap:12px}'],['3 columns','.gallery{grid-template-columns:repeat(3,1fr)}'],['@media 700','@media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}'],['@media 450','@media (max-width:450px){.gallery{grid-template-columns:1fr}}']]},
-{n:'4. Bounce animation',d:'Create a <b>@keyframes</b> called bounce that lifts the ball 80px and brings it back, then apply it with <b>animation</b> so it loops forever.',
+ c:`.gallery div{background:#f97316;color:#fff;padding:24px;text-align:center;border-radius:8px}`,hint:'Apply display: grid to .gallery. Then create three equal columns with repeat() and 1fr.'},
+{n:'4. Bounce animation',d:'Make the orange ball move up and down repeatedly. Hint: create <b>@keyframes</b> with a start, middle, and end, then use <b>animation</b>.',
  h:`<div class="wrap"><div class="ball"></div></div>`,
- c:`.wrap{height:170px;display:flex;align-items:flex-end;justify-content:center;background:#ffedd5;padding-bottom:10px}\n.ball{width:50px;height:50px;border-radius:50%;background:#f97316}`,
- sh:`<div class="wrap"><div class="ball"></div></div>`,
- sc:`.wrap{height:170px;display:flex;align-items:flex-end;justify-content:center;background:#ffedd5;padding-bottom:10px}\n.ball{width:50px;height:50px;border-radius:50%;background:#f97316;\n  animation:bounce 1s ease-in-out infinite}\n@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-80px)}}`,
- pr:[['@keyframes','@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-80px)}}'],['animation','.ball{animation:bounce 1s ease-in-out infinite}']]}
+ c:`.wrap{height:170px;display:flex;align-items:flex-end;justify-content:center;background:#ffedd5;padding-bottom:10px}\n.ball{width:50px;height:50px;border-radius:50%;background:#f97316}`,hint:'In @keyframes, set the ball at its normal position, move it up halfway, then return it. Add animation to .ball.'}
 ];
 const Y=document.createElement('section');Y.className='play';
-Y.innerHTML=`<h2>Hands-On Playground</h2><div style="color:#9a6b4c;font-size:14px">Edit HTML or CSS and watch the preview update instantly. Use the hints to build the solution step by step, or reveal the full solution.</div>
+Y.innerHTML=`<h2>Hands-On Playground</h2><div style="color:#9a6b4c;font-size:14px">Edit the CSS to complete each small task. The preview updates as you type. Try it yourself, then use Reset to start again.</div>
 <div class="tabs" id="tabs"></div><div class="task" id="task"></div>
-<div class="presets" id="pre"></div>
+<p class="hint" id="pre"></p>
 <div class="editors"><div class="ed"><label for="eh">HTML</label><textarea id="eh" spellcheck="false"></textarea></div><div class="ed"><label for="ec">CSS</label><textarea id="ec" spellcheck="false"></textarea></div></div>
-<div class="pbar"><button id="rs">Reset</button><button id="sl" class="res">Solution</button><button id="cp">Copy HTML + CSS</button><span class="status" id="editStatus">Live preview is ready</span><span style="flex:1"></span><span style="align-self:center;font-size:13px;color:#9a6b4c">Preview width:</span><button data-w="320">320</button><button data-w="600">600</button><button data-w="100%" class="on">Full</button></div>
+<div class="pbar"><button id="rs">Reset</button><button id="cp">Copy HTML + CSS</button><span class="status" id="editStatus">Live preview is ready</span><span style="flex:1"></span><span style="align-self:center;font-size:13px;color:#9a6b4c">Preview width:</span><button data-w="320">320</button><button data-w="600">600</button><button data-w="100%" class="on">Full</button></div>
 <iframe id="pv" title="Live preview"></iframe>`;
 app.appendChild(Y);
 const eh=Y.querySelector('#eh'),ec=Y.querySelector('#ec'),pv=Y.querySelector('#pv');let cur=0;
 const upd=()=>{pv.srcdoc=`<style>body{font-family:Inter,sans-serif;margin:12px}</style><style>${ec.value}</style>${eh.value}`};
-function load(i,sol){cur=i;const t=T[i];eh.value=sol?t.sh:t.h;ec.value=prettyCSS(sol?t.sc:t.c);
+function load(i){cur=i;const t=T[i];eh.value=t.h;ec.value=prettyCSS(t.c);
  Y.querySelectorAll('#tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));
  Y.querySelector('#task').innerHTML='<b>Task:</b> '+t.d;
  const pr=Y.querySelector('#pre');pr.innerHTML='';
- t.pr.forEach(([l,code])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{ec.value+='\n'+code;upd()};pr.appendChild(b)});upd();}
+ pr.textContent='Hint: '+t.hint;upd();}
 T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.n;b.onclick=()=>load(i);Y.querySelector('#tabs').appendChild(b)});
 eh.oninput=ec.oninput=()=>{upd();Y.querySelector('#editStatus').textContent='Preview updated';};
 Y.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('<!-- HTML -->\\n'+eh.value+'\\n\\n/* CSS */\\n'+ec.value);Y.querySelector('#editStatus').textContent='Code copied!'}catch(e){Y.querySelector('#editStatus').textContent='Select code and copy it'}};
 Y.querySelector('#rs').onclick=()=>load(cur);
-Y.querySelector('#sl').onclick=()=>load(cur,true);
 Y.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{pv.style.width=b.dataset.w==='100%'?'100%':b.dataset.w+'px';Y.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b))});
 load(0);
 </script>
