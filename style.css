@@ -1,0 +1,18 @@
+.item{
+    background-color: aqua;
+    margin: 20px;
+    width:250px;
+    height:300px;
+    display: flex;
+    justify-content: center; /*row*/
+    align-items: center; 
+
+}
+
+.parent{
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center; /*row*/
+    align-items: center; 
+    background-color: black;
+}
