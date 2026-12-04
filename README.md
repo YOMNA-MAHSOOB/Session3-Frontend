@@ -48,8 +48,28 @@ cross axis ↓ (perpendicular)
 | `align-items` | Alignment on the **cross** axis | `stretch` (default), `center`, `flex-start`, `flex-end`|
 
 | `gap` | Space between items | `16px` |
+| `flex-wrap` | Whether items stay on one line or move to new lines | `nowrap` (default), `wrap`, `wrap-reverse` |
 
-### 1.3 Example: a navigation bar (logo left, links right)
+
+### 1.3 Wrapping items: `flex-wrap`
+
+By default, `flex-wrap: nowrap` keeps all flex items on one line, even if they become too crowded.
+
+- `nowrap`: keeps all items on one line (default).
+- `wrap`: moves items that do not fit onto the next line.
+- `wrap-reverse`: wraps items onto new lines in the opposite cross-axis direction.
+
+```css
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+```
+
+**Example:** If there is not enough horizontal space for all tags, `flex-wrap: wrap` moves the remaining tags to another line instead of forcing everything to stay in one row.
+
+### 1.4 Example: a navigation bar (logo left, links right)
 
 ```html
 <nav class="nav">
@@ -78,7 +98,7 @@ cross axis ↓ (perpendicular)
 }
 ```
 
-### 1.4 Example: perfect centering
+### 1.5 Example: perfect centering
 
 ```css
 .hero {
