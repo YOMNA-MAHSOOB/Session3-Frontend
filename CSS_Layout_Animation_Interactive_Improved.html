@@ -119,19 +119,7 @@ c:`.page{display:grid;gap:10px;\n  grid-template-columns:140px 1fr;\n  grid-temp
 h:`<div class="page"><div class="b h">Header</div><div class="b alt s">Sidebar</div><div class="b third m">Main</div></div><div class="auto"><div class="b">A</div><div class="b alt">B</div><div class="b third">C</div><div class="b">D</div></div>`},
 {t:'Media Queries: styles that react to the screen',p:'A Media Query is a block of CSS that applies only when the screen matches a condition, such as its width. The HTML stays the same and the CSS changes by screen size. Drag the slider to resize the screen below.',
 c:`/* mobile-friendly HTML needs this tag: */\n<meta name="viewport"\n  content="width=device-width, initial-scale=1">\n\n.cards{display:grid;\n  grid-template-columns:repeat(3,1fr);gap:8px}\n@media (max-width:500px){\n  .cards{grid-template-columns:1fr}\n}`,mq:1},
-{t:'Transitions: smooth state changes',p:'By default a hover change snaps instantly. transition tells the browser to animate between two states: name the property, the duration and an easing. It is the simplest animation and perfect for buttons and cards. Hover over the examples.',raw:1,
-c:`.an-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.an-b{border:0;cursor:pointer;font:inherit;font-weight:600;
-  padding:12px 20px;border-radius:8px;background:#f97316;color:#fff;
-  transition:transform .3s ease,background .3s ease}
-.an-b:hover{transform:translateY(-4px) scale(1.05);background:#fb923c}
-.an-card{padding:14px 20px;border-radius:10px;background:#fed7aa;
-  color:#1e2233;font-weight:600;
-  transition:box-shadow .3s,transform .3s}
-.an-card:hover{transform:translateY(-6px);
-  box-shadow:0 12px 24px rgba(0,0,0,.25)}`,
-h:`<div class="an-row"><button class="an-b">Hover me</button><div class="an-card">Lifts on hover</div></div>`},
-{t:'@keyframes: animation step by step',p:'A transition needs a trigger and only goes from A to B. @keyframes lets you describe a whole sequence (0%, 50%, 100%) and play it on its own with the animation property. Use infinite to loop it.',raw:1,
+{t:'@keyframes: animation step by step',p:'@keyframes lets you describe a whole sequence (0%, 50%, 100%) and play it automatically with the animation property. Use infinite to loop it.',raw:1,
 c:`@keyframes anBounce{0%,100%{transform:translateY(0)}
   50%{transform:translateY(-38px)}}
 @keyframes anSpin{to{transform:rotate(360deg)}}
@@ -264,12 +252,12 @@ const T=[
  sh:`<div class="gallery"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>`,
  sc:`.gallery{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}\n.gallery div{background:#f97316;color:#fff;padding:28px;text-align:center;border-radius:8px}\n@media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}\n@media (max-width:450px){.gallery{grid-template-columns:1fr}}`,
  pr:[['display:grid','.gallery{display:grid;gap:12px}'],['3 columns','.gallery{grid-template-columns:repeat(3,1fr)}'],['@media 700','@media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}'],['@media 450','@media (max-width:450px){.gallery{grid-template-columns:1fr}}']]},
-{n:'4. Bounce animation',d:'Create a <b>@keyframes</b> called bounce that lifts the ball 80px and brings it back, then apply it with <b>animation</b> so it loops forever. Bonus: add a <b>transition</b> so the ball changes color smoothly on hover.',
+{n:'4. Bounce animation',d:'Create a <b>@keyframes</b> called bounce that lifts the ball 80px and brings it back, then apply it with <b>animation</b> so it loops forever.',
  h:`<div class="wrap"><div class="ball"></div></div>`,
  c:`.wrap{height:170px;display:flex;align-items:flex-end;justify-content:center;background:#ffedd5;padding-bottom:10px}\n.ball{width:50px;height:50px;border-radius:50%;background:#f97316}`,
  sh:`<div class="wrap"><div class="ball"></div></div>`,
- sc:`.wrap{height:170px;display:flex;align-items:flex-end;justify-content:center;background:#ffedd5;padding-bottom:10px}\n.ball{width:50px;height:50px;border-radius:50%;background:#f97316;\n  animation:bounce 1s ease-in-out infinite;transition:background .3s}\n.ball:hover{background:#fb923c}\n@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-80px)}}`,
- pr:[['@keyframes','@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-80px)}}'],['animation','.ball{animation:bounce 1s ease-in-out infinite}'],['transition','.ball{transition:background .3s}'],['hover','.ball:hover{background:#fb923c}']]}
+ sc:`.wrap{height:170px;display:flex;align-items:flex-end;justify-content:center;background:#ffedd5;padding-bottom:10px}\n.ball{width:50px;height:50px;border-radius:50%;background:#f97316;\n  animation:bounce 1s ease-in-out infinite}\n@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-80px)}}`,
+ pr:[['@keyframes','@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-80px)}}'],['animation','.ball{animation:bounce 1s ease-in-out infinite}']]}
 ];
 const Y=document.createElement('section');Y.className='play';
 Y.innerHTML=`<h2>Hands-On Playground</h2><div style="color:#9a6b4c;font-size:14px">Edit HTML or CSS and watch the preview update instantly. Use the hints to build the solution step by step, or reveal the full solution.</div>
